@@ -14,80 +14,6 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
-/* ───────────── Better Auth tables ───────────── */
-
-export const user = pgTable("user", {
-  id: text("id").primaryKey(),
-  name: text("name").notNull(),
-  email: text("email").notNull().unique(),
-  emailVerified: boolean("email_verified").default(false).notNull(),
-  image: text("image"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-  updatedAt: timestamp("updated_at")
-    .defaultNow()
-    .$onUpdate(() => /* @__PURE__ */ new Date())
-    .notNull(),
-});
-
-export const session = pgTable(
-  "session",
-  {
-    id: text("id").primaryKey(),
-    expiresAt: timestamp("expires_at").notNull(),
-    token: text("token").notNull().unique(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
-    ipAddress: text("ip_address"),
-    userAgent: text("user_agent"),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-  },
-  (table) => [index("session_userId_idx").on(table.userId)],
-);
-
-export const account = pgTable(
-  "account",
-  {
-    id: text("id").primaryKey(),
-    accountId: text("account_id").notNull(),
-    providerId: text("provider_id").notNull(),
-    userId: text("user_id")
-      .notNull()
-      .references(() => user.id, { onDelete: "cascade" }),
-    accessToken: text("access_token"),
-    refreshToken: text("refresh_token"),
-    idToken: text("id_token"),
-    accessTokenExpiresAt: timestamp("access_token_expires_at"),
-    refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
-    scope: text("scope"),
-    password: text("password"),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
-  },
-  (table) => [index("account_userId_idx").on(table.userId)],
-);
-
-export const verification = pgTable(
-  "verification",
-  {
-    id: text("id").primaryKey(),
-    identifier: text("identifier").notNull(),
-    value: text("value").notNull(),
-    expiresAt: timestamp("expires_at").notNull(),
-    createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at")
-      .defaultNow()
-      .$onUpdate(() => /* @__PURE__ */ new Date())
-      .notNull(),
-  },
-  (table) => [index("verification_identifier_idx").on(table.identifier)],
-);
-
 // Enums
 export const orderStatusEnum = pgEnum("order_status", [
   "pending",
@@ -133,23 +59,6 @@ export const categories = pgTable(
   (table) => [uniqueIndex("categories_slug_idx").on(table.slug)],
 );
 
-// Authors
-export const authors = pgTable("authors", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  name: varchar("name", { length: 200 }).notNull(),
-  bio: text("bio"),
-  createdAt: timestamp("created_at", {
-    withTimezone: true,
-  })
-    .defaultNow()
-    .notNull(),
-  updatedAt: timestamp("updated_at", {
-    withTimezone: true,
-  })
-    .defaultNow()
-    .notNull(),
-});
-
 // Books
 export const books = pgTable(
   "books",
@@ -157,8 +66,9 @@ export const books = pgTable(
     id: uuid("id").defaultRandom().primaryKey(),
     title: varchar("title", { length: 255 }).notNull(),
     slug: varchar("slug", { length: 280 }).notNull(),
-    isbn: varchar("isbn", { length: 20 }),
     description: text("description"),
+    author: varchar("author", { length: 100 }),
+    image: text("image"),
     price: numeric("price", {
       precision: 12,
       scale: 2,
@@ -169,9 +79,6 @@ export const books = pgTable(
       .references(() => categories.id, {
         onDelete: "restrict",
       }),
-    publishedAt: timestamp("published_at", {
-      withTimezone: true,
-    }),
     createdAt: timestamp("created_at", {
       withTimezone: true,
     })
@@ -185,58 +92,9 @@ export const books = pgTable(
   },
   (table) => [
     uniqueIndex("books_slug_idx").on(table.slug),
-    uniqueIndex("books_isbn_idx").on(table.isbn),
     index("books_category_id_idx").on(table.categoryId),
     check("books_price_check", sql`${table.price} >= 0`),
     check("books_stock_check", sql`${table.stock} >= 0`),
-  ],
-);
-
-// Images
-export const images = pgTable("images", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  url: text("url").notNull(),
-  alt: varchar("alt", { length: 255 }),
-  createdAt: timestamp("created_at", {
-    withTimezone: true,
-  })
-    .defaultNow()
-    .notNull(),
-});
-
-// Book Authors: many-to-many
-export const bookAuthors = pgTable(
-  "book_authors",
-  {
-    bookId: uuid("book_id")
-      .notNull()
-      .references(() => books.id, { onDelete: "cascade" }),
-    authorId: uuid("author_id")
-      .notNull()
-      .references(() => authors.id, { onDelete: "cascade" }),
-  },
-  (table) => [
-    uniqueIndex("book_authors_pk").on(table.bookId, table.authorId),
-    index("book_authors_author_id_idx").on(table.authorId),
-  ],
-);
-
-// Book Images: one book can have multiple images
-export const bookImages = pgTable(
-  "book_images",
-  {
-    bookId: uuid("book_id")
-      .notNull()
-      .references(() => books.id, { onDelete: "cascade" }),
-    imageId: uuid("image_id")
-      .notNull()
-      .references(() => images.id, { onDelete: "cascade" }),
-    isPrimary: boolean("is_primary").default(false).notNull(),
-    sortOrder: integer("sort_order").default(0).notNull(),
-  },
-  (table) => [
-    uniqueIndex("book_images_pk").on(table.bookId, table.imageId),
-    index("book_images_image_id_idx").on(table.imageId),
   ],
 );
 
