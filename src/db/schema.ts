@@ -17,7 +17,6 @@ import { sql } from "drizzle-orm";
 export const orderStatusEnum = pgEnum("order_status", [
   "pending",
   "confirmed",
-  "processing",
   "shipped",
   "delivered",
   "cancelled",

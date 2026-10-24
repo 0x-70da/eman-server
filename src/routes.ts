@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { authMiddleware } from "./middlewares/auth.middleware.js";
 
 const router: Router = Router();
 
@@ -10,6 +11,12 @@ router.use(
 router.use(
   "/categories",
   (await import("./features/categories/categories.routes.js")).default,
+);
+
+router.use(
+  "/orders",
+  authMiddleware,
+  (await import("./features/orders/orders.routes.js")).default,
 );
 
 export default router;
