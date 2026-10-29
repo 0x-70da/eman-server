@@ -9,6 +9,15 @@ node_modules
 .env*
 !.env.example
 
+# Testing
+coverage
+
+# Turbo
+.turbo
+
+# Vercel
+.vercel
+
 # Build Outputs
 .next/
 out/
