@@ -16,13 +16,16 @@ export const get = async <T>(
   url: string,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
-  const response: Response = await fetch(url, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
+  const response: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${url}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      ...options,
     },
-    ...options,
-  });
+  );
   const responseBody: ApiBody<T> = await response.json();
   return {
     ...responseBody,
@@ -39,14 +42,17 @@ export const post = async <T, U>(
   body: U,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
-  const response: Response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
+  const response: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${url}`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      ...options,
     },
-    body: JSON.stringify(body),
-    ...options,
-  });
+  );
   const responseBody: ApiBody<T> = await response.json();
   return {
     ...responseBody,
@@ -63,14 +69,17 @@ export const put = async <T, U>(
   body: U,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
-  const response: Response = await fetch(url, {
-    method: "PUT",
-    headers: {
-      "Content-Type": "application/json",
+  const response: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${url}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      ...options,
     },
-    body: JSON.stringify(body),
-    ...options,
-  });
+  );
   const responseBody: ApiBody<T> = await response.json();
   return {
     ...responseBody,
@@ -87,14 +96,17 @@ export const patch = async <T, U>(
   body: U,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
-  const response: Response = await fetch(url, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
+  const response: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${url}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      ...options,
     },
-    body: JSON.stringify(body),
-    ...options,
-  });
+  );
   const responseBody: ApiBody<T> = await response.json();
   return {
     ...responseBody,
@@ -110,13 +122,16 @@ export const del = async <T>(
   url: string,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
-  const response: Response = await fetch(url, {
-    method: "DELETE",
-    headers: {
-      "Content-Type": "application/json",
+  const response: Response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/api${url}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      ...options,
     },
-    ...options,
-  });
+  );
   const responseBody: ApiBody<T> = await response.json();
   return {
     ...responseBody,
