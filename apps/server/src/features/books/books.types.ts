@@ -1,6 +1,4 @@
-import { books } from "@/db/schema.js";
-
-export type Book = typeof books.$inferSelect;
+import { Book } from "@workspace/types";
 
 export type AddBookData = Omit<
   Book,

@@ -6,7 +6,7 @@ import { AppError } from "@/lib/errors.js";
 
 export const errorHandler: ErrorRequestHandler = (
   err: Error,
-  req: Request,
+  _req: Request,
   res: Response,
   _next: NextFunction,
 ) => {

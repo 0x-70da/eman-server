@@ -5,6 +5,7 @@ import { errorHandler } from "./middlewares/error.middleware.js";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth.js";
 import { stripeWebhook } from "./features/orders/payments.webhook.js";
+import { notFoundHandler } from "./middlewares/notFound.middleware.js";
 
 const app: express.Application = express();
 
@@ -27,5 +28,7 @@ app.use(express.json());
 app.use("/api", router);
 
 app.use(errorHandler);
+
+app.use(notFoundHandler);
 
 export default app;
