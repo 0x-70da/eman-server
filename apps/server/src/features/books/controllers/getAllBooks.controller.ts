@@ -1,14 +1,17 @@
 import { success } from "@/lib/response.js";
 import { Request, Response } from "express";
 import { getAllBooksService } from "../services/getAllBooksService.js";
+import { z } from "zod";
 
-export const getAllBooksController = async (
-  req: Request<{}, {}, {}, { q?: string; categoryId?: string }>,
-  res: Response,
-) => {
-  const books = await getAllBooksService({
-    q: req.query.q,
-    categoryId: req.query.categoryId,
-  });
-  return success(res, undefined, books, 200);
+const querySchema = z.object({
+  q: z.string().trim().optional(),
+  categoryId: z.string().trim().optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(12),
+});
+
+export const getAllBooksController = async (req: Request, res: Response) => {
+  const query = querySchema.parse(req.query);
+  const result = await getAllBooksService(query);
+  return success(res, undefined, result, 200);
 };
