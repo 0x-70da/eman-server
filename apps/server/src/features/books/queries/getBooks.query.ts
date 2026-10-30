@@ -1,6 +1,6 @@
 import { db } from "@/db/index.js";
-import { books } from "@/db/schema.js";
-import { and, count, desc, eq, ilike } from "drizzle-orm";
+import { books, categories } from "@/db/schema.js";
+import { and, count, desc, eq, getColumns, ilike } from "drizzle-orm";
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
@@ -22,9 +22,13 @@ export const getBooksQuery = async ({
 
   const [items, [{ total } = { total: 0 }]] = await Promise.all([
     db
-      .select()
+      .select({
+        ...getColumns(books),
+        category: categories.name,
+      })
       .from(books)
       .where(where)
+      .innerJoin(categories, eq(books.categoryId, categories.id))
       .orderBy(desc(books.createdAt), desc(books.id))
       .limit(limit)
       .offset((page - 1) * limit),

@@ -5,7 +5,7 @@ import { z } from "zod";
 
 const querySchema = z.object({
   q: z.string().trim().optional(),
-  categoryId: z.string().trim().optional(),
+  categoryId: z.guid().trim().optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(12),
 });
