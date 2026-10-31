@@ -5,7 +5,7 @@ import { Session } from "@/types/auth.types.js";
 import { Order } from "@workspace/types";
 
 export const getAllOrdersController = async (
-  req: Request,
+  _req: Request,
   res: Response<{}, { session: Session }>,
 ) => {
   const { user } = res.locals.session;

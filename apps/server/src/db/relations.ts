@@ -30,6 +30,8 @@ export const relations = defineRelations({ ...schema, ...authSchema }, (r) => ({
       from: r.orders.userId,
       to: r.user.id,
     }),
+    orderItems: r.many.orderItems(),
+    payments: r.many.payments(),
   },
   orderItems: {
     order: r.one.orders({

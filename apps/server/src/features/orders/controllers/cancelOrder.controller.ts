@@ -3,12 +3,16 @@ import { cancelOrderService } from "../services/cancelOrder.service.js";
 import { Session } from "@/types/auth.types.js";
 import { success } from "@/lib/response.js";
 import { Order } from "@workspace/types";
+import { z } from "zod";
+
+const paramsSchema = z.object({ id: z.guid().trim() });
 
 export const cancelOrderController = async (
-  req: Request<{ id: string }, {}, {}, {}>,
+  req: Request,
   res: Response<{}, { session: Session }>,
 ) => {
   const { user } = res.locals.session;
-  const order = await cancelOrderService(user.id, req.params.id);
+  const { id } = paramsSchema.parse(req.params);
+  const order = await cancelOrderService(user.id, id);
   return success<Order>(res, "تم إلغاء الطلب بنجاح", order);
 };
