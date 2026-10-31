@@ -17,5 +17,12 @@ export const getOrderDetailsQuery = async (orderId: string, userId: string) => {
       },
     },
   });
-  return rows;
+  if (!rows) return null;
+
+  const { orderItems, payments, ...order } = rows;
+  return {
+    order,
+    orderItems,
+    payment: payments[0] ?? null,
+  };
 };

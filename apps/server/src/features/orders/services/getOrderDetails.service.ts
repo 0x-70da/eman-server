@@ -9,7 +9,5 @@ export const getOrderDetailsService = async (
 
   if (!orderDetails) throw new AppError("Order not found", 404);
 
-  const { orderItems, payments, ...order } = orderDetails;
-
-  return { order, orderItems, payment: payments[0] || null };
+  return orderDetails;
 };

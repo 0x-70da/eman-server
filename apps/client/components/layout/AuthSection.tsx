@@ -62,6 +62,9 @@ export default function AuthSection({
         <div className="px-2 py-1.5 text-sm text-muted-foreground">
           {session.user.name || session.user.email}
         </div>
+        <DropdownMenuItem render={<Link href="/orders" />}>
+          طلباتي
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={handleSignOut}>
           <LogOut aria-hidden="true" className="me-2 size-4" />
           تسجيل الخروج
