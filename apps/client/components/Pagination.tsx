@@ -1,16 +1,16 @@
-import Link from "next/link"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import Link from "next/link";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@workspace/ui/components/button";
 
-import { buildBooksUrl } from "@/lib/books-url"
+import { buildBooksUrl } from "@/lib/books-url";
 
 type PaginationProps = {
-  q?: string
-  categoryId?: string
-  page: number
-  totalPages: number
-}
+  q?: string;
+  categoryId?: string;
+  page: number;
+  totalPages: number;
+};
 
 export default function Pagination({
   q,
@@ -18,9 +18,9 @@ export default function Pagination({
   page,
   totalPages,
 }: PaginationProps) {
-  if (totalPages <= 1) return null
+  if (totalPages <= 1) return null;
 
-  const current = { q, categoryId, page }
+  const current = { q, categoryId, page };
 
   return (
     <nav
@@ -40,7 +40,7 @@ export default function Pagination({
         size="icon"
         variant="outline"
       >
-        <ChevronRight className="rtl:rotate-180" />
+        <ChevronLeft className="rtl:rotate-180" />
       </Button>
       <span className="text-sm text-muted-foreground">
         صفحة {new Intl.NumberFormat("ar-EG").format(page)} من{" "}
@@ -59,8 +59,8 @@ export default function Pagination({
         size="icon"
         variant="outline"
       >
-        <ChevronLeft className="rtl:rotate-180" />
+        <ChevronRight className="rtl:rotate-180" />
       </Button>
     </nav>
-  )
+  );
 }

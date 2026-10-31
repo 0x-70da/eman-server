@@ -1,14 +1,14 @@
 import { db } from "@/db/index.js";
-import { OrderInput, OrderItem } from "../orders.types.js";
 import { books, orderItems, orders, payments } from "@/db/schema.js";
 import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { AppError } from "@/lib/errors.js";
 import { round2 } from "../utils/round2.js";
 import { SHIPPING_COST } from "../utils/constants.js";
+import { CreateOrderRequestData, OrderItem } from "@workspace/types";
 
 export const createOrderQuery = async (
   userId: string,
-  orderData: OrderInput,
+  orderData: CreateOrderRequestData,
 ) => {
   return await db.transaction(async (tx) => {
     const bookIds = orderData.items.map((item) => item.bookId); // extract books ids from items user sent
@@ -17,12 +17,13 @@ export const createOrderQuery = async (
       .from(books)
       .where(inArray(books.id, bookIds));
 
-    const existingBooksMap = new Map( // turned books into map for easier operations
+    const existingBooksMap = new Map(
+      // turned books into map for easier operations
       existingBooks.map((book) => [book.id, book]),
     );
 
     let subtotal = 0;
-    const itemsToInsert: OrderItem[] = [];
+    const itemsToInsert: Omit<OrderItem, "id" | "orderId">[] = [];
 
     for (const item of orderData.items) {
       const book = existingBooksMap.get(item.bookId); // see if the existing books match the books user sent

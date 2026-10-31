@@ -2,6 +2,7 @@ import { success } from "@/lib/response.js";
 import { Request, Response } from "express";
 import { getAllBooksService } from "../services/getAllBooksService.js";
 import { z } from "zod";
+import { GetBooksResponseData } from "@workspace/types";
 
 const querySchema = z.object({
   q: z.string().trim().optional(),
@@ -13,5 +14,5 @@ const querySchema = z.object({
 export const getAllBooksController = async (req: Request, res: Response) => {
   const query = querySchema.parse(req.query);
   const result = await getAllBooksService(query);
-  return success(res, undefined, result, 200);
+  return success<GetBooksResponseData>(res, undefined, result, 200);
 };
