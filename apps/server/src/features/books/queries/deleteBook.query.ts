@@ -9,6 +9,6 @@ export const deleteBookQuery = async (bookId: string) => {
     .returning({ id: books.id });
 
   if (!deletedBook) {
-    throw new Error("Book not found");
+    throw new Error("الكتاب غير موجود");
   }
 };

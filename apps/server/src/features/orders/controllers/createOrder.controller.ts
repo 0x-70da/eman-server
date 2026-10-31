@@ -16,7 +16,7 @@ export const createOrderController = async (
   const { checkoutUrl, order } = await createOrderService(user.id, orderData);
   return success<CreateOrderResponseData>(
     res,
-    "Order Created Successfully",
+    "تم إنشاء الطلب بنجاح",
     { checkoutUrl, order },
     200,
   );

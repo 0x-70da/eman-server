@@ -9,7 +9,7 @@ export const addBookService = async (data: AddBookData) => {
   if (!validatedInputs.success) {
     console.log(validatedInputs.error.issues);
     throw new AppError(
-      validatedInputs.error.issues[0]?.message || "Invalid Input Data",
+      validatedInputs.error.issues[0]?.message || "بيانات غير صالحة",
       400,
     );
   }

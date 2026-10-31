@@ -10,7 +10,7 @@ export const updateBookService = async (
   const validatedData = updateBookSchema.safeParse(data);
   if (!validatedData.success) {
     throw new AppError(
-      validatedData.error.issues[0]?.message || "Invalid Input Data",
+      validatedData.error.issues[0]?.message || "بيانات غير صالحة",
       400,
     );
   }

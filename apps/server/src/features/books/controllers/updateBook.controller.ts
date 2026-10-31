@@ -11,5 +11,5 @@ export const updateBookController = async (
   const data = req.body;
   const { bookId } = req.params;
   await updateBookService(bookId, data);
-  return success(res, "Book updated successfully", undefined, 204);
+  return success(res, "تم تحديث الكتاب بنجاح", undefined, 204);
 };

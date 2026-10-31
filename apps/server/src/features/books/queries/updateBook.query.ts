@@ -22,6 +22,6 @@ export const updateBookQuery = async (
     .returning({ id: books.id });
 
   if (!updatedBook) {
-    throw new AppError("Book not found", 404);
+    throw new AppError("الكتاب غير موجود", 404);
   }
 };

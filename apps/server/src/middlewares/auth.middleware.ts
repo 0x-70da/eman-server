@@ -14,7 +14,7 @@ export const authMiddleware = async (
   });
 
   if (!session || !session.user) {
-    return error(res, "Unauthorized", 401);
+    return error(res, "غير مصرح", 401);
   }
 
   res.locals.session = session;

@@ -9,7 +9,7 @@ type DeleteBookSchema = z.infer<typeof deleteBookSchema>;
 export const deleteBookService = async (bookId: DeleteBookSchema) => {
   const validatedBookId = deleteBookSchema.safeParse(bookId);
   if (!validatedBookId.success) {
-    throw new AppError("Invalid Book ID", 400);
+    throw new AppError("ID غير صالح", 400);
   }
   await deleteBookQuery(validatedBookId.data);
 };

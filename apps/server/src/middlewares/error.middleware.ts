@@ -15,7 +15,7 @@ export const errorHandler: ErrorRequestHandler = (
   }
 
   if (err instanceof DrizzleQueryError) {
-    return error(res, "Database Error", err, 500);
+    return error(res, "خطأ في قاعدة البيانات", err, 500);
   }
 
   if (err instanceof AppError) {

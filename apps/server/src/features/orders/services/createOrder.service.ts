@@ -16,9 +16,9 @@ export const createOrderService = async (
       return { order, checkoutUrl };
     } catch (err) {
       await cancelUnpaidOrder(order.id, "stripe session creation failed");
-      throw new AppError("Failed to create stripe checkout session", 500, err);
+      throw new AppError("فشل في إنشاء جلسة stripe", 500, err);
     }
   } else {
-    throw new AppError("Payment provider not supported yet", 500);
+    throw new AppError("مزود الدفع غير مدعوم بعد", 500);
   }
 };

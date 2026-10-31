@@ -87,3 +87,19 @@ export type Payment = {
   status: "failed" | "pending" | "refunded" | "succeeded";
   updatedAt: Date;
 };
+
+export type OrderPayment = Omit<
+  Payment,
+  | "orderId"
+  | "createdAt"
+  | "updatedAt"
+  | "failureReason"
+  | "providerPaymentId"
+  | "providerReference"
+>;
+
+export type GetOrderDetailsResponseData = {
+  order: Order;
+  orderItems: OrderItem[];
+  payment: OrderPayment | null;
+};

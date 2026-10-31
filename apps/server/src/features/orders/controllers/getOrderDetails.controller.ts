@@ -2,6 +2,8 @@ import type { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import { getOrderDetailsService } from "../services/getOrderDetails.service.js";
 import { Session } from "@/types/auth.types.js";
+import { success } from "@/lib/response.js";
+import { GetOrderDetailsResponseData } from "@workspace/types";
 
 const paramsSchema = z.object({ id: z.guid().trim() });
 
@@ -11,6 +13,6 @@ export const getOrderDetailsController = async (
 ) => {
   const { id } = paramsSchema.parse(req.params);
   const { user } = res.locals.session;
-  const order = await getOrderDetailsService(user.id, id);
-  res.json({ success: true, data: order });
+  const results = await getOrderDetailsService(user.id, id);
+  return success<GetOrderDetailsResponseData>(res, undefined, results);
 };

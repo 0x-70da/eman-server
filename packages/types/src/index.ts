@@ -10,3 +10,5 @@ export type { PaymentStatus } from "./api.types.js";
 export type { OrderStatus } from "./api.types.js";
 export type { OrderItem } from "./api.types.js";
 export type { Payment } from "./api.types.js";
+export type { GetOrderDetailsResponseData } from "./api.types.js";
+export type { OrderPayment } from "./api.types.js";

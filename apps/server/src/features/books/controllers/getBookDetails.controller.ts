@@ -11,7 +11,7 @@ export const getBookDetailsController = async (req: Request, res: Response) => {
   const parsedParams = paramsSchema.parse(bookId);
   const book = await getBookDetailsService(parsedParams);
   if (!book) {
-    return error(res, "Book not found", null, 404);
+    return error(res, "الكتاب غير موجود", null, 404);
   }
   return success<Item>(res, undefined, book, 200);
 };

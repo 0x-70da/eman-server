@@ -172,6 +172,8 @@ export const orderItems = pgTable(
       onDelete: "set null",
     }),
 
+    image: text("image"),
+
     // Preserve the book details and price at purchase time.
     bookTitle: varchar("book_title", { length: 255 }).notNull(),
 

@@ -9,5 +9,5 @@ export const addBookController = async (
 ) => {
   const data = req.body;
   await addBookService(data);
-  return success(res, "Book added successfully", undefined, 201);
+  return success(res, "تم إضافة الكتاب بنجاح", undefined, 201);
 };
