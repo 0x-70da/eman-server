@@ -24,6 +24,7 @@ export const get = async <T>(
         "Content-Type": "application/json",
       },
       ...options,
+      credentials: "include",
     },
   );
   const responseBody: ApiBody<T> = await response.json();
@@ -39,7 +40,7 @@ export const get = async <T>(
 
 export const post = async <T, U>(
   url: string,
-  body: U,
+  body?: U,
   options?: RequestInit,
 ): Promise<ApiResponse<T>> => {
   const response: Response = await fetch(
@@ -49,8 +50,9 @@ export const post = async <T, U>(
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(body),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       ...options,
+      credentials: "include",
     },
   );
   const responseBody: ApiBody<T> = await response.json();
@@ -78,6 +80,7 @@ export const put = async <T, U>(
       },
       body: JSON.stringify(body),
       ...options,
+      credentials: "include",
     },
   );
   const responseBody: ApiBody<T> = await response.json();
@@ -105,6 +108,7 @@ export const patch = async <T, U>(
       },
       body: JSON.stringify(body),
       ...options,
+      credentials: "include",
     },
   );
   const responseBody: ApiBody<T> = await response.json();
@@ -130,6 +134,7 @@ export const del = async <T>(
         "Content-Type": "application/json",
       },
       ...options,
+      credentials: "include",
     },
   );
   const responseBody: ApiBody<T> = await response.json();

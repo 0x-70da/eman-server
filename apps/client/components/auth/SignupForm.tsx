@@ -19,16 +19,13 @@ import {
 import { Input } from "@workspace/ui/components/input"
 
 import { authClient } from "@/lib/auth-client"
+import { getSafeCallbackUrl } from "@/lib/auth/redirect"
 import {
   signupSchema,
   type SignupFormValues,
 } from "@/lib/validations/auth"
 
 import { getAuthErrorMessage } from "./AuthError"
-
-function getSafeCallbackUrl(value: string | null) {
-  return value?.startsWith("/") && !value.startsWith("//") ? value : "/"
-}
 
 export default function SignupForm() {
   const router = useRouter()
