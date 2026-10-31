@@ -8,6 +8,7 @@ import CategoryNav from "./CategoryNav";
 import MobileNav from "./MobileNav";
 import SiteLogo from "./SiteLogo";
 import ThemeToggle from "../helper-components/ThemeToggle";
+import CartButton from "./cart-button";
 
 export default async function Header() {
   const categories = await getCategories();
@@ -35,6 +36,7 @@ export default async function Header() {
         </nav>
         <div className="hidden md:flex items-center gap-2">
           <ThemeToggle />
+          <CartButton />
           <div className="ms-auto hidden md:block">
             <AuthSection />
           </div>

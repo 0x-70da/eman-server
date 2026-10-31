@@ -10,6 +10,7 @@ import {
 
 import AuthSection from "./AuthSection";
 import ThemeToggle from "../helper-components/ThemeToggle";
+import CartButton from "./cart-button";
 
 export default function MobileNav({ children }: { children: React.ReactNode }) {
   return (
@@ -23,6 +24,7 @@ export default function MobileNav({ children }: { children: React.ReactNode }) {
       <SheetContent side="inline-start">
         <nav className="flex flex-col gap-2">{children}</nav>
         <div className="mt-auto flex items-center gap-2">
+          <CartButton />
           <AuthSection />
           <ThemeToggle />
         </div>
