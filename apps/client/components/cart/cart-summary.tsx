@@ -1,5 +1,8 @@
 "use client"
 
+import Link from "next/link"
+import { Loader2 } from "lucide-react"
+
 import { Button } from "@workspace/ui/components/button"
 import { Card } from "@workspace/ui/components/card"
 import { Separator } from "@workspace/ui/components/separator"
@@ -11,6 +14,8 @@ type CartSummaryProps = {
   distinctCount: number
   subtotal: number
   checkoutDisabled: boolean
+  checkoutHref: string | null
+  sessionPending: boolean
   onClear: () => void
 }
 
@@ -19,6 +24,8 @@ export function CartSummary({
   distinctCount,
   subtotal,
   checkoutDisabled,
+  checkoutHref,
+  sessionPending,
   onClear,
 }: CartSummaryProps) {
   return (
@@ -48,8 +55,13 @@ export function CartSummary({
         <span>الإجمالي</span>
         <span>{formatPriceMinorUnits(subtotal)}</span>
       </div>
-      {/* سيتم ربط الزر بصفحة إتمام الطلب في مهمة checkout. */}
-      <Button className="w-full" disabled={checkoutDisabled} type="button">
+      <Button
+        className="w-full"
+        disabled={checkoutDisabled || sessionPending || !checkoutHref}
+        render={checkoutHref ? <Link href={checkoutHref} /> : undefined}
+        type="button"
+      >
+        {sessionPending && <Loader2 aria-hidden="true" className="animate-spin" />}
         إتمام الطلب
       </Button>
       <Button className="w-full" onClick={onClear} type="button" variant="ghost">

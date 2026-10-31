@@ -9,6 +9,8 @@ import { useCart } from "@/lib/cart/cart-store"
 import { calculateCartTotals } from "@/lib/cart/cart-utils"
 import { useCartBooks } from "@/lib/cart/use-cart-books"
 import { useCartHydrated } from "@/lib/cart/use-cart-hydrated"
+import { authClient } from "@/lib/auth-client"
+import { buildLoginUrl } from "@/lib/auth/redirect"
 
 import { CartEmpty } from "./cart-empty"
 import { CartItemCard } from "./cart-item-card"
@@ -30,6 +32,7 @@ export function CartContent() {
   const setQuantity = useCart((state) => state.setQuantity)
   const removeItem = useCart((state) => state.removeItem)
   const clear = useCart((state) => state.clear)
+  const { data: session, isPending: sessionPending } = authClient.useSession()
   const [adjustedIds, setAdjustedIds] = useState<Set<string>>(new Set())
   const bookIds = useMemo(() => items.map((item) => item.bookId), [items])
   const { books, isLoading, error, retry } =
@@ -42,6 +45,7 @@ export function CartContent() {
     () => calculateCartTotals(items, booksById),
     [items, booksById],
   )
+  const checkoutHref = session?.user ? "/checkout" : buildLoginUrl("/checkout")
 
   function handleRemove(bookId: string) {
     removeItem(bookId)
@@ -115,9 +119,11 @@ export function CartContent() {
         </div>
         <CartSummary
           checkoutDisabled={totals.distinctCount === 0}
+          checkoutHref={checkoutHref}
           distinctCount={totals.distinctCount}
           itemCount={totals.itemCount}
           onClear={handleClear}
+          sessionPending={sessionPending}
           subtotal={totals.subtotalMinorUnits}
         />
       </div>
