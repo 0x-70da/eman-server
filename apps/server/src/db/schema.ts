@@ -36,26 +36,21 @@ export const paymentStatusEnum = pgEnum("payment_status", [
 ]);
 
 // Categories
-export const categories = pgTable(
-  "categories",
-  {
-    id: uuid("id").defaultRandom().primaryKey(),
-    name: varchar("name", { length: 100 }).notNull(),
-    slug: varchar("slug", { length: 120 }).notNull(),
-    description: text("description"),
-    createdAt: timestamp("created_at", {
-      withTimezone: true,
-    })
-      .defaultNow()
-      .notNull(),
-    updatedAt: timestamp("updated_at", {
-      withTimezone: true,
-    })
-      .defaultNow()
-      .notNull(),
-  },
-  (table) => [uniqueIndex("categories_slug_idx").on(table.slug)],
-);
+export const categories = pgTable("categories", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  description: text("description"),
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updatedAt: timestamp("updated_at", {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
 
 // Books
 export const books = pgTable(
@@ -63,11 +58,10 @@ export const books = pgTable(
   {
     id: uuid("id").defaultRandom().primaryKey(),
     title: varchar("title", { length: 255 }).notNull(),
-    slug: varchar("slug", { length: 280 }).notNull(),
     description: text("description"),
     author: varchar("author", { length: 100 }),
     image: text("image"),
-    price: numeric("price", {
+    price: numeric<"number">("price", {
       precision: 12,
       scale: 2,
     }).notNull(),
@@ -89,7 +83,6 @@ export const books = pgTable(
       .notNull(),
   },
   (table) => [
-    uniqueIndex("books_slug_idx").on(table.slug),
     index("books_category_id_idx").on(table.categoryId),
     check("books_price_check", sql`${table.price} >= 0`),
     check("books_stock_check", sql`${table.stock} >= 0`),
