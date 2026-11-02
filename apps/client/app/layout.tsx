@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/helper-components/ThemeProvider";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Toaster } from "@workspace/ui/components/sonner";
+import NextTopLoader from "nextjs-toploader";
 
 const notoSansHeading = Noto_Sans({
   subsets: ["latin"],
@@ -53,6 +54,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
+          <NextTopLoader
+            color="#2563eb"
+            height={3}
+            showSpinner={false}
+            shadow="0 0 10px #2563eb,0 0 5px #2563eb"
+          />
           <Header />
           <main className="flex-1 pt-16">{children}</main>
           <Footer />
