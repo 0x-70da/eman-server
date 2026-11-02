@@ -1,18 +1,12 @@
 export type Book = {
-  author: string | null;
+  author?: string;
   categoryId: string;
   createdAt: Date;
-  description: string | null;
+  description?: string;
   id: string;
-  image: string | null;
-  price: string;
-  slug: string;
+  image?: string;
+  price: number;
   stock: number;
   title: string;
   updatedAt: Date;
 };
-
-export type AddBookData = Omit<
-  Book,
-  "id" | "slug" | "createdAt" | "updatedAt" | "slug" | "stock"
-> & { quantity: number };

@@ -1,4 +1,4 @@
-import { Book } from "./book.types.js";
+import type { Book } from "./book.types.js";
 
 export type Item = Book & {
   category: string;
@@ -17,8 +17,7 @@ export type GetBooksResponseData = {
 export type Category = {
   id: string;
   name: string;
-  slug: string;
-  description: string | null;
+  description?: string;
   createdAt: Date;
   updatedAt: Date;
 };
@@ -45,7 +44,7 @@ export type OrderStatus =
 export type Order = {
   createdAt: Date;
   id: string;
-  notes: string | null;
+  notes?: string;
   paymentStatus: PaymentStatus;
   shippingAddress: string;
   shippingCity: string;
@@ -64,7 +63,7 @@ export type CreateOrderResponseData = {
 };
 
 export type OrderItem = {
-  bookId: string | null;
+  bookId?: string;
   bookTitle: string;
   id: string;
   lineTotal: string;
@@ -77,13 +76,13 @@ export type Payment = {
   amount: string;
   createdAt: Date;
   currency: string;
-  failureReason: string | null;
+  failureReason?: string;
   id: string;
   orderId: string;
-  paidAt: Date | null;
+  paidAt?: Date;
   provider: "cash_on_delivery" | "other" | "stripe";
-  providerPaymentId: string | null;
-  providerReference: string | null;
+  providerPaymentId?: string;
+  providerReference?: string;
   status: "failed" | "pending" | "refunded" | "succeeded";
   updatedAt: Date;
 };
@@ -101,5 +100,12 @@ export type OrderPayment = Omit<
 export type GetOrderDetailsResponseData = {
   order: Order;
   orderItems: OrderItem[];
-  payment: OrderPayment | null;
+  payment?: OrderPayment;
 };
+
+export type AddBookRequestData = Omit<
+  Book,
+  "id" | "createdAt" | "updatedAt" | "slug" | "stock"
+> & { quantity: number };
+
+export type UpdateBookRequestData = Partial<AddBookRequestData>;
