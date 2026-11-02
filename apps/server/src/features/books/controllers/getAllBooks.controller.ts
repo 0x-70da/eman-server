@@ -1,8 +1,8 @@
 import { success } from "@/lib/response.js";
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { getAllBooksService } from "../services/getAllBooksService.js";
 import { z } from "zod";
-import { GetBooksResponseData } from "@workspace/types";
+import type { GetBooksResponseData } from "@workspace/types";
 
 const querySchema = z.object({
   q: z.string().trim().optional(),

@@ -1,4 +1,4 @@
-import { GetBooksResponseData } from "@workspace/types";
+import type { GetBooksResponseData } from "@workspace/types";
 
 import BookCard from "@/components/BookCard";
 import SearchInput from "@/components/SearchInput";

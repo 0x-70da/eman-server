@@ -1,4 +1,5 @@
 import { db } from "@/db/index.js";
+import { nullToUndefined } from "@/lib/nullToUndefined.js";
 
 export const getOrderDetailsQuery = async (orderId: string, userId: string) => {
   const rows = await db.query.orders.findFirst({
@@ -21,8 +22,8 @@ export const getOrderDetailsQuery = async (orderId: string, userId: string) => {
 
   const { orderItems, payments, ...order } = rows;
   return {
-    order,
-    orderItems,
-    payment: payments[0] ?? null,
+    order: nullToUndefined(order),
+    orderItems: orderItems.map(nullToUndefined),
+    payment: payments[0] ? nullToUndefined(payments[0]) : undefined,
   };
 };

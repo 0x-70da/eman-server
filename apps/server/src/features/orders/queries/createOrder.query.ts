@@ -4,7 +4,8 @@ import { and, eq, gte, inArray, sql } from "drizzle-orm";
 import { AppError } from "@/lib/errors.js";
 import { round2 } from "../utils/round2.js";
 import { SHIPPING_COST } from "../utils/constants.js";
-import { CreateOrderRequestData, OrderItem } from "@workspace/types";
+import type { CreateOrderRequestData, OrderItem } from "@workspace/types";
+import { nullToUndefined } from "@/lib/nullToUndefined.js";
 
 export const createOrderQuery = async (
   userId: string,
@@ -98,6 +99,10 @@ export const createOrderQuery = async (
       throw new AppError("Failed to create order", 500);
     }
 
-    return { order, payment, items };
+    return {
+      order: nullToUndefined(order),
+      payment,
+      items: items.map(nullToUndefined),
+    };
   });
 };

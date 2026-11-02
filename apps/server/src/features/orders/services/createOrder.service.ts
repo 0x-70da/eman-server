@@ -2,7 +2,7 @@ import { createStripeCheckout } from "@/features/orders/services/stripe.service.
 import { createOrderQuery } from "../queries/createOrder.query.js";
 import { cancelUnpaidOrder } from "../queries/cancelUnpaidOrder.query.js";
 import { AppError } from "@/lib/errors.js";
-import { CreateOrderRequestData } from "@workspace/types";
+import type { CreateOrderRequestData } from "@workspace/types";
 
 export const createOrderService = async (
   userId: string,

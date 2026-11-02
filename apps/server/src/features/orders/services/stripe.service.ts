@@ -3,7 +3,7 @@ import { db } from "@/db/index.js";
 import { payments } from "@/db/schema.js";
 import { stripe } from "@/lib/stripe.js";
 import { toMinor } from "../utils/toMinor.js";
-import { Order, OrderItem } from "@workspace/types";
+import type { Order, OrderItem } from "@workspace/types";
 
 export const createStripeCheckout = async (
   order: Order,

@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import { z } from "zod";
 import { getOrderDetailsService } from "../services/getOrderDetails.service.js";
-import { Session } from "@/types/auth.types.js";
+import type { Session } from "@/types/auth.types.js";
 import { success } from "@/lib/response.js";
-import { GetOrderDetailsResponseData } from "@workspace/types";
+import type { GetOrderDetailsResponseData } from "@workspace/types";
 
 const paramsSchema = z.object({ id: z.guid().trim() });
 

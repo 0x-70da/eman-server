@@ -1,8 +1,8 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { z } from "zod";
 import { getBookDetailsService } from "../services/getBookDetails.service.js";
 import { error, success } from "@/lib/response.js";
-import { Item } from "@workspace/types";
+import type { Item } from "@workspace/types";
 
 const paramsSchema = z.guid("Invalid book ID").trim();
 

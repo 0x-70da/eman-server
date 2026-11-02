@@ -1,8 +1,8 @@
-import { Request, Response } from "express";
+import type { Request, Response } from "express";
 import { createOrderService } from "../services/createOrder.service.js";
-import { Session } from "@/types/auth.types.js";
+import type { Session } from "@/types/auth.types.js";
 import { success } from "@/lib/response.js";
-import {
+import type {
   CreateOrderRequestData,
   CreateOrderResponseData,
   PaymentProviders,
@@ -11,12 +11,14 @@ import { z } from "zod";
 import { AppError } from "@/lib/errors.js";
 
 const orderSchema = z.object({
-  items: z.array(
-    z.object({
-      bookId: z.guid(),
-      quantity: z.number().int().positive(),
-    }),
-  ).min(1),
+  items: z
+    .array(
+      z.object({
+        bookId: z.guid(),
+        quantity: z.number().int().positive(),
+      }),
+    )
+    .min(1),
   shippingAddress: z.string().trim().min(8).max(300),
   shippingCity: z.string().trim().min(2).max(100),
   shippingPhone: z.string().regex(/^01[0125]\d{8}$/),

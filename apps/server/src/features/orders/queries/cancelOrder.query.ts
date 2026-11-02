@@ -2,6 +2,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db/index.js";
 import { books, orders, orderItems, payments } from "@/db/schema.js";
 import { AppError } from "@/lib/errors.js";
+import { nullToUndefined } from "@/lib/nullToUndefined.js";
 
 export const cancelOrderQuery = (orderId: string, userId: string) =>
   db.transaction(async (tx) => {
@@ -57,7 +58,7 @@ export const cancelOrderQuery = (orderId: string, userId: string) =>
         .where(eq(orders.id, orderId));
     }
 
-    return { order, payment }; // payment هنا بحالتها قبل التعديل
+    return { order: nullToUndefined(order), payment }; // payment هنا بحالتها قبل التعديل
   });
 
 export const markPaymentRefunded = (orderId: string) =>

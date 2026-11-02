@@ -1,5 +1,6 @@
 import { db } from "@/db/index.js";
 import { books, categories } from "@/db/schema.js";
+import { nullToUndefined } from "@/lib/nullToUndefined.js";
 import { and, count, desc, eq, getColumns, ilike } from "drizzle-orm";
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
@@ -35,5 +36,5 @@ export const getBooksQuery = async ({
     db.select({ total: count() }).from(books).where(where),
   ]);
 
-  return { items, total };
+  return { items: items.map(nullToUndefined), total };
 };

@@ -1,13 +1,13 @@
-import { Search } from "lucide-react"
-import Form from "next/form"
+import { Search } from "lucide-react";
+import Form from "next/form";
 
-import { Button } from "@workspace/ui/components/button"
-import { Input } from "@workspace/ui/components/input"
+import { Button } from "@workspace/ui/components/button";
+import { Input } from "@workspace/ui/components/input";
 
 type SearchInputProps = {
-  defaultQuery?: string
-  categoryId?: string
-}
+  defaultQuery?: string;
+  categoryId?: string;
+};
 
 export default function SearchInput({
   defaultQuery,
@@ -36,5 +36,5 @@ export default function SearchInput({
         بحث
       </Button>
     </Form>
-  )
+  );
 }
