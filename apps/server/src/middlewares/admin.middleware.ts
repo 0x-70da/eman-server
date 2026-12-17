@@ -13,7 +13,7 @@ export const adminMiddleware = async (
   });
 
   if (!session || !session.user || session.user.role !== "admin") {
-    return error(res, "غير مصرح", 401);
+    return error(res, "غير مصرح", null, 401);
   }
 
   res.locals.session = session;
