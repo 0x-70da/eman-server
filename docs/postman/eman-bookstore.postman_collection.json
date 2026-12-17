@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "Eman Bookstore API — مكتبة الإيمان",
+    "description": "5 endpoints (GET, POST, PUT, PATCH, DELETE) for books CRUD. Run in order: POST creates a book and saves {{bookId}}, then GET, PUT, PATCH, DELETE use it. POST/PUT/PATCH/DELETE need an admin session cookie (see docs/postman/README.md). Set {{categoryId}} from the seed output or GET /api/categories.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "categoryId",
+      "value": "PASTE_CATEGORY_ID_HERE"
+    },
+    {
+      "key": "bookId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. POST Create Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/books",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "books"
+          ]
+        },
+        "description": "Admin only. Expected: 201 Created, data contains the created book. The test script saves data.id into {{bookId}}.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"كتاب تجريبي للاختبار\",\n  \"description\": \"كتاب تم إنشاؤه من Postman لاختبار الـ API\",\n  \"price\": 150,\n  \"quantity\": 5,\n  \"categoryId\": \"{{categoryId}}\",\n  \"author\": \"محمود عبد الناصر\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data.id) { pm.collectionVariables.set('bookId', json.data.id); }",
+              "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. GET Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            "{{bookId}}"
+          ]
+        },
+        "description": "Public. Expected: 200 OK with the book created in step 1."
+      }
+    },
+    {
+      "name": "3. PUT Replace Book (Full Update)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            "{{bookId}}"
+          ]
+        },
+        "description": "Admin only. Full replacement: all main fields required. Expected: 200 OK with updated book.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"كتاب تجريبي للاختبار - نسخة محدثة\",\n  \"description\": \"تم تحديث بيانات الكتاب بالكامل باستخدام PUT\",\n  \"price\": 175,\n  \"quantity\": 8,\n  \"categoryId\": \"{{categoryId}}\",\n  \"author\": \"محمود عبد الناصر\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "4. PATCH Update Book (Partial)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            "{{bookId}}"
+          ]
+        },
+        "description": "Admin only. Partial update: only price and quantity. Expected: 200 OK with updated book.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 160,\n  \"quantity\": 7\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. DELETE Book",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/books/{{bookId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "books",
+            "{{bookId}}"
+          ]
+        },
+        "description": "Admin only. Expected: 200 OK, message: تم حذف الكتاب بنجاح."
+      }
+    }
+  ]
+}
