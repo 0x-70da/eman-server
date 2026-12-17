@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" font-family="Arial, sans-serif">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#333"/></marker></defs>
+<rect width="1120" height="760" fill="white"/><text x="560" y="28" text-anchor="middle" font-size="20" font-weight="bold">Use Case Diagram — Eman Bookstore</text>
+<line x1="80.0" y1="355.0" x2="410.0" y2="140.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="690.0" y2="140.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="410.0" y2="240.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="690.0" y2="240.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="410.0" y2="340.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="690.0" y2="340.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="410.0" y2="440.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="690.0" y2="440.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="80.0" y1="355.0" x2="690.0" y2="560.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="1020.0" y1="355.0" x2="410.0" y2="560.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="1020.0" y1="355.0" x2="410.0" y2="240.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="80.0" cy="318" r="14" fill="none" stroke="#333" stroke-width="2"/><line x1="80.0" y1="332" x2="80.0" y2="370" stroke="#333" stroke-width="2"/><line x1="55.0" y1="345" x2="105.0" y2="345" stroke="#333" stroke-width="2"/><line x1="80.0" y1="370" x2="58.0" y2="400" stroke="#333" stroke-width="2"/><line x1="80.0" y1="370" x2="102.0" y2="400" stroke="#333" stroke-width="2"/>
+<text x="80.0" y="426" text-anchor="middle" font-size="14" font-weight="bold">Customer</text>
+<circle cx="1020.0" cy="318" r="14" fill="none" stroke="#333" stroke-width="2"/><line x1="1020.0" y1="332" x2="1020.0" y2="370" stroke="#333" stroke-width="2"/><line x1="995.0" y1="345" x2="1045.0" y2="345" stroke="#333" stroke-width="2"/><line x1="1020.0" y1="370" x2="998.0" y2="400" stroke="#333" stroke-width="2"/><line x1="1020.0" y1="370" x2="1042.0" y2="400" stroke="#333" stroke-width="2"/>
+<text x="1020.0" y="426" text-anchor="middle" font-size="14" font-weight="bold">Admin</text>
+<rect x="220" y="60" width="660" height="640" rx="0" fill="none" stroke="#666"/>
+<text x="550.0" y="82" text-anchor="middle" font-size="15" font-weight="bold">Eman Bookstore — مكتبة الإيمان</text>
+<ellipse cx="410.0" cy="140.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="410.0" y="145.0" text-anchor="middle" font-size="13">Browse / Search Books</text>
+<ellipse cx="690.0" cy="140.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="690.0" y="145.0" text-anchor="middle" font-size="13">View Book Details</text>
+<ellipse cx="410.0" cy="240.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="410.0" y="245.0" text-anchor="middle" font-size="13">Sign Up / Log In</text>
+<ellipse cx="690.0" cy="240.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="690.0" y="245.0" text-anchor="middle" font-size="13">Add to Cart</text>
+<ellipse cx="410.0" cy="340.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="410.0" y="345.0" text-anchor="middle" font-size="13">Checkout / Create Order</text>
+<ellipse cx="690.0" cy="340.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="690.0" y="345.0" text-anchor="middle" font-size="13">Pay (Stripe / Cash on Delivery)</text>
+<ellipse cx="410.0" cy="440.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="410.0" y="445.0" text-anchor="middle" font-size="13">View My Orders</text>
+<ellipse cx="690.0" cy="440.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="690.0" y="445.0" text-anchor="middle" font-size="13">Cancel Order</text>
+<ellipse cx="410.0" cy="560.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="410.0" y="565.0" text-anchor="middle" font-size="13">Manage Books (CRUD)</text>
+<ellipse cx="690.0" cy="560.0" rx="110.0" ry="30.0" fill="#fff2cc" stroke="#d6b656"/>
+<text x="690.0" y="565.0" text-anchor="middle" font-size="13">View Categories</text>
+</svg>

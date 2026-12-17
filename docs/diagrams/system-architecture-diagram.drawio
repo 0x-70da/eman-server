@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T00:00:00.000Z" agent="Muse" version="24.0.0" type="device">
+  <diagram id="system-architecture-diagram" name="System Architecture — Eman Bookstore">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="browser" value="User Browser&lt;br&gt;(Customer / Admin)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="60" y="120" width="200" height="70" as="geometry"/></mxCell>
+<mxCell id="postman" value="Postman&lt;br&gt;(API Testing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="60" y="320" width="200" height="70" as="geometry"/></mxCell>
+<mxCell id="client" value="Next.js Client&lt;br&gt;apps/client :3000&lt;br&gt;(React, Tailwind, Zustand)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="360" y="110" width="260" height="90" as="geometry"/></mxCell>
+<mxCell id="server" value="Express API Server&lt;br&gt;apps/server :5000&lt;br&gt;/api/books /categories /orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="720" y="110" width="300" height="110" as="geometry"/></mxCell>
+<mxCell id="auth" value="Better Auth&lt;br&gt;/api/auth/* (sessions, admin role)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="720" y="300" width="300" height="80" as="geometry"/></mxCell>
+<mxCell id="orm" value="Drizzle ORM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="720" y="450" width="300" height="70" as="geometry"/></mxCell>
+<mxCell id="db" value="PostgreSQL (Docker)&lt;br&gt;eman-db :5432" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="720" y="580" width="300" height="80" as="geometry"/></mxCell>
+<mxCell id="stripe" value="Stripe&lt;br&gt;(checkout + webhook&lt;br&gt;/api/webhooks/stripe)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="360" y="450" width="260" height="80" as="geometry"/></mxCell>
+<mxCell id="docker" value="Docker Compose&lt;br&gt;client + server + db" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1"><mxGeometry x="60" y="540" width="260" height="80" as="geometry"/></mxCell>
+<mxCell id="e0" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="browser" target="client"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" value="REST JSON /api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="client" target="server"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="REST JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="postman" target="server"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="session check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="server" target="auth"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="auth" target="orm"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="queries" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="server" target="orm"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="orm" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" value="payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="server" target="stripe"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" value="webhook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="stripe" target="server"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e9" value="runs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="docker" target="client"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e10" value="runs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="docker" target="server"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e11" value="runs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="docker" target="db"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

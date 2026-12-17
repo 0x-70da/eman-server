@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" font-family="Arial, sans-serif">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#333"/></marker></defs>
+<rect width="1120" height="700" fill="white"/><text x="560" y="28" text-anchor="middle" font-size="20" font-weight="bold">Class Diagram — Eman Bookstore</text>
+<line x1="565.0" y1="132.0" x2="945.0" y2="164.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="759.0" y="144.0" font-size="11" fill="#333">1 .. *</text>
+<line x1="185.0" y1="140.0" x2="185.0" y2="496.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="189.0" y="314.0" font-size="11" fill="#333">1 .. *</text>
+<line x1="185.0" y1="496.0" x2="565.0" y2="488.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="379.0" y="488.0" font-size="11" fill="#333">1 .. *</text>
+<line x1="945.0" y1="164.0" x2="565.0" y2="488.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="759.0" y="322.0" font-size="11" fill="#333">1 .. *</text>
+<line x1="185.0" y1="496.0" x2="945.0" y2="504.0" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="569.0" y="496.0" font-size="11" fill="#333">1 .. *</text>
+<rect x="60" y="80" width="250" height="120" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="68" y="100" font-size="12" font-weight="bold">User</text>
+<text x="68" y="116" font-size="12">id: string</text>
+<text x="68" y="132" font-size="12">name: string</text>
+<text x="68" y="148" font-size="12">email: string</text>
+<text x="68" y="164" font-size="12">role: string (admin/user)</text>
+<text x="68" y="180" font-size="12">createdAt: Date</text>
+<line x1="60" y1="106" x2="310" y2="106" stroke="#333"/>
+<rect x="440" y="80" width="250" height="104" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="448" y="100" font-size="12" font-weight="bold">Category</text>
+<text x="448" y="116" font-size="12">id: uuid</text>
+<text x="448" y="132" font-size="12">name: string</text>
+<text x="448" y="148" font-size="12">description?: string</text>
+<text x="448" y="164" font-size="12">createdAt / updatedAt: Date</text>
+<line x1="440" y1="106" x2="690" y2="106" stroke="#333"/>
+<rect x="820" y="80" width="250" height="168" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="828" y="100" font-size="12" font-weight="bold">Book</text>
+<text x="828" y="116" font-size="12">id: uuid</text>
+<text x="828" y="132" font-size="12">title: string</text>
+<text x="828" y="148" font-size="12">author?: string</text>
+<text x="828" y="164" font-size="12">description?: string</text>
+<text x="828" y="180" font-size="12">image?: string</text>
+<text x="828" y="196" font-size="12">price: number</text>
+<text x="828" y="212" font-size="12">stock: number</text>
+<text x="828" y="228" font-size="12">categoryId: uuid (FK)</text>
+<line x1="820" y1="106" x2="1070" y2="106" stroke="#333"/>
+<rect x="60" y="420" width="250" height="152" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="68" y="440" font-size="12" font-weight="bold">Order</text>
+<text x="68" y="456" font-size="12">id: uuid</text>
+<text x="68" y="472" font-size="12">userId: string (FK)</text>
+<text x="68" y="488" font-size="12">status: OrderStatus</text>
+<text x="68" y="504" font-size="12">paymentStatus: PaymentStatus</text>
+<text x="68" y="520" font-size="12">subtotal / shippingCost / total</text>
+<text x="68" y="536" font-size="12">shippingAddress / City / Phone</text>
+<text x="68" y="552" font-size="12">notes?: string</text>
+<line x1="60" y1="446" x2="310" y2="446" stroke="#333"/>
+<rect x="440" y="420" width="250" height="136" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="448" y="440" font-size="12" font-weight="bold">OrderItem</text>
+<text x="448" y="456" font-size="12">id: uuid</text>
+<text x="448" y="472" font-size="12">orderId: uuid (FK)</text>
+<text x="448" y="488" font-size="12">bookId?: uuid (FK)</text>
+<text x="448" y="504" font-size="12">bookTitle: string</text>
+<text x="448" y="520" font-size="12">quantity: number</text>
+<text x="448" y="536" font-size="12">unitPrice / lineTotal: number</text>
+<line x1="440" y1="446" x2="690" y2="446" stroke="#333"/>
+<rect x="820" y="420" width="250" height="168" rx="0" fill="#ffffff" stroke="#333"/>
+<text x="828" y="440" font-size="12" font-weight="bold">Payment</text>
+<text x="828" y="456" font-size="12">id: uuid</text>
+<text x="828" y="472" font-size="12">orderId: uuid (FK)</text>
+<text x="828" y="488" font-size="12">provider: stripe | COD | other</text>
+<text x="828" y="504" font-size="12">status: PaymentStatus</text>
+<text x="828" y="520" font-size="12">amount: number</text>
+<text x="828" y="536" font-size="12">currency: string (EGP)</text>
+<text x="828" y="552" font-size="12">providerPaymentId?: string</text>
+<text x="828" y="568" font-size="12">paidAt?: Date</text>
+<line x1="820" y1="446" x2="1070" y2="446" stroke="#333"/>
+</svg>

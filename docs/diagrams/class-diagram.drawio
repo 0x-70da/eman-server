@@ -1,0 +1,21 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T00:00:00.000Z" agent="Muse" version="24.0.0" type="device">
+  <diagram id="class-diagram" name="Class Diagram — Eman Bookstore">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="user" value="User&lt;br&gt;id: string&lt;br&gt;name: string&lt;br&gt;email: string&lt;br&gt;role: string (admin/user)&lt;br&gt;createdAt: Date" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="80" width="250" height="120" as="geometry"/></mxCell>
+<mxCell id="cat" value="Category&lt;br&gt;id: uuid&lt;br&gt;name: string&lt;br&gt;description?: string&lt;br&gt;createdAt / updatedAt: Date" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="440" y="80" width="250" height="104" as="geometry"/></mxCell>
+<mxCell id="book" value="Book&lt;br&gt;id: uuid&lt;br&gt;title: string&lt;br&gt;author?: string&lt;br&gt;description?: string&lt;br&gt;image?: string&lt;br&gt;price: number&lt;br&gt;stock: number&lt;br&gt;categoryId: uuid (FK)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="820" y="80" width="250" height="168" as="geometry"/></mxCell>
+<mxCell id="order" value="Order&lt;br&gt;id: uuid&lt;br&gt;userId: string (FK)&lt;br&gt;status: OrderStatus&lt;br&gt;paymentStatus: PaymentStatus&lt;br&gt;subtotal / shippingCost / total&lt;br&gt;shippingAddress / City / Phone&lt;br&gt;notes?: string" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="60" y="420" width="250" height="152" as="geometry"/></mxCell>
+<mxCell id="item" value="OrderItem&lt;br&gt;id: uuid&lt;br&gt;orderId: uuid (FK)&lt;br&gt;bookId?: uuid (FK)&lt;br&gt;bookTitle: string&lt;br&gt;quantity: number&lt;br&gt;unitPrice / lineTotal: number" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="440" y="420" width="250" height="136" as="geometry"/></mxCell>
+<mxCell id="pay" value="Payment&lt;br&gt;id: uuid&lt;br&gt;orderId: uuid (FK)&lt;br&gt;provider: stripe | COD | other&lt;br&gt;status: PaymentStatus&lt;br&gt;amount: number&lt;br&gt;currency: string (EGP)&lt;br&gt;providerPaymentId?: string&lt;br&gt;paidAt?: Date" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#333333;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1"><mxGeometry x="820" y="420" width="250" height="168" as="geometry"/></mxCell>
+<mxCell id="e0" value="1 .. *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="cat" target="book"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e1" value="1 .. *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="user" target="order"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" value="1 .. *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="order" target="item"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" value="1 .. *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="book" target="item"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" value="1 .. *" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=11;" edge="1" parent="1" source="order" target="pay"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
