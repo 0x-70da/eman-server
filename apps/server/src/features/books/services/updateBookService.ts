@@ -5,5 +5,5 @@ export const updateBookService = async (
   bookId: string,
   data: UpdateBookRequestData,
 ) => {
-  await updateBookQuery(bookId, data);
+  return updateBookQuery(bookId, data);
 };

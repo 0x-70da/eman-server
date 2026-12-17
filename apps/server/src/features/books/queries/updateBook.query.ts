@@ -16,12 +16,15 @@ export const updateBookQuery = async (
       description: bookData.description,
       price: bookData.price,
       author: bookData.author,
+      image: bookData.image,
       stock: bookData.quantity,
+      updatedAt: new Date(),
     })
     .where(eq(books.id, bookId))
-    .returning({ id: books.id });
+    .returning();
 
   if (!updatedBook) {
     throw new AppError("الكتاب غير موجود", 404);
   }
+  return updatedBook;
 };

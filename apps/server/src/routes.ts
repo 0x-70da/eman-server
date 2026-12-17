@@ -3,6 +3,10 @@ import { authMiddleware } from "./middlewares/auth.middleware.js";
 
 const router: Router = Router();
 
+router.get("/health", (_req, res) => {
+  res.status(200).json({ success: true, message: "Eman Bookstore API is running" });
+});
+
 router.use(
   "/books",
   (await import("./features/books/books.routes.js")).default,

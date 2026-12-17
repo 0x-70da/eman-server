@@ -35,6 +35,6 @@ export const updateBookController = async (req: Request, res: Response) => {
     throw new AppError("Invalid data", 400);
   }
 
-  await updateBookService(validatedBookId.data, validatedData.data);
-  return success(res, "تم تحديث الكتاب بنجاح", undefined, 204);
+  const book = await updateBookService(validatedBookId.data, validatedData.data);
+  return success(res, "تم تحديث الكتاب بنجاح", book, 200);
 };

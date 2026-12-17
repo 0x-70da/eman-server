@@ -28,6 +28,6 @@ export const addBookController = async (
       400,
     );
   }
-  await addBookService(validatedInputs.data);
-  return success(res, "تم إضافة الكتاب بنجاح", undefined, 201);
+  const book = await addBookService(validatedInputs.data);
+  return success(res, "تم إضافة الكتاب بنجاح", book, 201);
 };

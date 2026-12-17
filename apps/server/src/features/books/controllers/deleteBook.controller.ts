@@ -15,5 +15,5 @@ export const deleteBookController = async (req: Request, res: Response) => {
   }
 
   await deleteBookService(validatedBookId.data);
-  return success(res, "تم حذف الكتاب بنجاح", undefined, 204);
+  return success(res, "تم حذف الكتاب بنجاح", undefined, 200);
 };
