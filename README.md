@@ -20,7 +20,7 @@ delivery, and track your orders. Admins manage the book catalog through the API.
 | --- | --- |
 | Git | Version control |
 | GitHub | Hosting the repository |
-| Jira | Project / task management — TBD |
+| Jira | Project / task management — [EMAN project](https://fci2027.atlassian.net/jira/software/projects/EMAN/summary) |
 | draw.io | Use case, activity, class and system architecture diagrams |
 | Bizagi | BPMN book-purchase process model |
 | Postman | Testing the REST API endpoints |
@@ -94,4 +94,4 @@ Ready-to-import Postman collection and copy-paste request details:
     [System Architecture](docs/diagrams/system-architecture-diagram.svg)
 - Bizagi BPMN process: [docs/bizagi](docs/bizagi/README.md)
 - Postman collection: [docs/postman](docs/postman/README.md)
-- Jira project: TBD
+- Jira project: [Eman Bookstore (EMAN)](https://fci2027.atlassian.net/jira/software/projects/EMAN/summary) · [Board](https://fci2027.atlassian.net/jira/software/projects/EMAN/boards/34)
