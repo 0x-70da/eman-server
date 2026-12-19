@@ -21,7 +21,9 @@ delivery, and track your orders. Admins manage the book catalog through the API.
 | Git | Version control |
 | GitHub | Hosting the repository |
 | Jira | Project / task management — [EMAN project](https://fci2027.atlassian.net/jira/software/projects/EMAN/summary) |
-| draw.io | Use case, activity, class and system architecture diagrams |
+| Diagrams | Use case, activity, class and system architecture diagrams |
+| Microsoft Visio | Sequence diagram (Place Order) |
+| ARIS | EPC diagram (admin book management) |
 | Bizagi | BPMN book-purchase process model |
 | Postman | Testing the REST API endpoints |
 
@@ -87,11 +89,15 @@ Ready-to-import Postman collection and copy-paste request details:
 
 ## Project Documents
 
-- Diagrams (draw.io + SVG): [docs/diagrams](docs/diagrams/README.md)
+- Diagrams: [docs/diagrams](docs/diagrams/README.md)
   - [Use Case](docs/diagrams/use-case-diagram.svg) ·
     [Activity](docs/diagrams/activity-diagram.svg) ·
     [Class](docs/diagrams/class-diagram.svg) ·
-    [System Architecture](docs/diagrams/system-architecture-diagram.svg)
+    [System Architecture](docs/diagrams/system-architecture-diagram.svg) ·
+    [Sequence Diagram — Microsoft Visio](docs/diagrams/sequence-diagram.vsdx)
+    ([PNG](docs/diagrams/sequence-diagram.png))
+- ARIS EPC diagram (admin book management):
+  [docs/aris/aris-epc-admin-book-management.png](docs/aris/aris-epc-admin-book-management.png)
 - Bizagi BPMN process: [docs/bizagi](docs/bizagi/README.md)
 - Postman collection: [docs/postman](docs/postman/README.md)
 - Jira project: [Eman Bookstore (EMAN)](https://fci2027.atlassian.net/jira/software/projects/EMAN/summary) · [Board](https://fci2027.atlassian.net/jira/software/projects/EMAN/boards/34)
